@@ -2371,7 +2371,7 @@ void CConnman::ThreadDNSAddressSeed()
                 AddAddrFetch(seed);
             } else {
                 std::vector<CAddress> vAdd;
-                constexpr ServiceFlags requiredServiceBits{SeedsServiceFlags()};
+                constexpr ServiceFlags requiredServiceBits{DNSSeedsServiceFlags()};
                 std::string host = strprintf("x%x.%s", requiredServiceBits, seed);
                 CNetAddr resolveSource;
                 if (!resolveSource.SetInternal(host)) {

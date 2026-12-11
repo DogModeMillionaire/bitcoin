@@ -366,6 +366,14 @@ std::vector<std::string> serviceFlagsToStr(uint64_t flags);
 constexpr ServiceFlags SeedsServiceFlags() { return ServiceFlags(NODE_NETWORK | NODE_WITNESS); }
 
 /**
+ * Service flags requested from DNS seeds via the x<hex> subdomain prefix, and
+ * assumed for the addresses they return. Includes NODE_DOG_MODE so the $DOG
+ * Mode DNS seed only returns $DOG Mode nodes, which are then eligible for
+ * "dog" outbound connections straight away.
+ */
+constexpr ServiceFlags DNSSeedsServiceFlags() { return ServiceFlags(NODE_NETWORK | NODE_WITNESS | NODE_DOG_MODE); }
+
+/**
  * Checks if a peer with the given service flags may be capable of having a
  * robust address-storage DB.
  */

@@ -40,3 +40,11 @@ P2P
 
 - The "dog" connection type is visible in `getpeerinfo`, `bitcoin-cli
   -netinfo` and the GUI peers window.
+
+- The mainnet DNS seeds have been replaced by a single $DOG Mode DNS seed,
+  `dnsseed.dogofbitcoin.com`. Nodes query it with the `x4009` service bits
+  prefix (`NODE_NETWORK | NODE_WITNESS | NODE_DOG_MODE`), so it returns only
+  $DOG Mode nodes, and the addresses it returns are immediately eligible for
+  "dog" connections. If the seed does not answer for that prefix, the node
+  falls back to an address fetch from the seed's base domain as before. The
+  hardcoded fallback seed nodes are unchanged.
